@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>MediGuide | Healthcare Information</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7faf9;
+            color: #263b3a;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 18px 7%;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            color: #123f46;
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+        .logo span,
+        footer h2 span {
+            color: #159b89;
+        }
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        .navbar a {
+            text-decoration: none;
+            color: #344f50;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .navbar a:hover {
+            color: #159b89;
+        }
+        /* Home Section */
+        .hero {
+            min-height: 470px;
+            padding: 75px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+            background: linear-gradient(120deg, #e1f2ee, #f7faf9);
+        }
+        .hero-content {
+            max-width: 580px;
+        }
+        .tagline,
+        .section-heading > p {
+            color: #159b89;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .hero h1 {
+            font-size: 43px;
+            margin: 18px 0;
+            line-height: 1.3;
+            color: #123f46;
+        }
+        .hero h1 span {
+            color: #159b89;
+        }
+        .hero-content > p:not(.tagline) {
+            color: #627675;
+            margin-bottom: 25px;
+            line-height: 1.9;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #126d68;
+            color: white;
+            padding: 13px 27px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #159b89;
+        }
+        .hero-image {
+            width: 290px;
+            height: 290px;
+            background-color: #c9e9df;
+            border: 12px solid #e9f6f1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .health-circle span {
+            font-size: 75px;
+        }
+        .health-circle h3 {
+            color: #123f46;
+            margin-top: 12px;
+            font-size: 23px;
+        }
+        .health-circle p {
+            color: #52736e;
+        }
+        .section,
+        .wellness-section,
+        .firstaid-section,
+        .precautions-section {
+            padding: 65px 8%;
+        }
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+        .section-heading h2 {
+            color: #123f46;
+            font-size: 30px;
+            margin: 10px 0;
+        }
+        .section-heading span {
+            color: #718481;
+            font-size: 14px;
+        }
+        .card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 27px;
+            width: 270px;
+            border-radius: 10px;
+            border: 1px solid #e2ece8;
+            box-shadow: 0 4px 15px rgba(18,63,70,0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+        .card h3 {
+            color: #126d68;
+            margin-bottom: 10px;
+        }
+        .card p {
+            color: #667b77;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .wellness-section {
+            background-color: #eaf5f1;
+        }
+        .tracker {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .tracker-item {
+            background-color: #ffffff;
+            width: 220px;
+            padding: 24px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #dcebe5;
+        }
+        .tracker-item span {
+            font-size: 35px;
+        }
+        .tracker-item h3 {
+            color: #126d68;
+            margin: 10px 0;
+        }
+        .tracker-item p {
+            color: #718481;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+        .tracker-item button,
+        .quiz-options button {
+            background-color: #126d68;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .tracker-item button:hover,
+        .quiz-options button:hover {
+            background-color: #159b89;
+        }
+        .tracker-note {
+            text-align: center;
+            margin-top: 22px;
+            color: #718481;
+            font-size: 12px;
+        }
+        .nutrition-section {
+            background-color: #ffffff;
+            padding: 65px 8%;
+        }
+        .food-card {
+            border-top: 4px solid #159b89;
+        }
+        .food-card h3 {
+            color: #126d68;
+        }
+        .nutrition-tip {
+            background-color: #eaf5f1;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 4px solid #159b89;
+            border-radius: 5px;
+            color: #42645e;
+            text-align: center;
+        }
+        .habits-section {
+            padding: 65px 8%;
+            background-color: #f1f6f4;
+        }
+        .habits-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 950px;
+            margin: auto;
+        }
+        .habit {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #159b89;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .habit span {
+            font-size: 28px;
+        }
+        .habit h3 {
+            color: #126d68;
+            font-size: 16px;
+        }
+        .habit p {
+            color: #718481;
+            font-size: 13px;
+        }
+        .precautions-section {
+            background-color: #ffffff;
+        }
+        .precautions-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .precaution {
+            background-color: #f1f7f5;
+            padding: 23px;
+            border-radius: 8px;
+            border-bottom: 3px solid #159b89;
+        }
+        .precaution h3 {
+            color: #126d68;
+            margin-bottom: 10px;
+        }
+        .precaution p {
+            color: #657a75;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .firstaid-section {
+            background-color: #f0f6f4;
+        }
+        .firstaid-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .aid-box {
+            background-color: white;
+            padding: 25px;
+            width: 270px;
+            border-radius: 8px;
+            border-left: 4px solid #159b89;
+        }
+        .aid-box h3 {
+            color: #126d68;
+            margin-bottom: 12px;
+        }
+        .aid-box p {
+            color: #657a75;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .emergency {
+            text-align: center;
+            margin-top: 25px;
+            color: #a94b43;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .quiz-box {
+            background-color: #eaf5f1;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .quiz-box h3 {
+            color: #123f46;
+            margin-bottom: 20px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .quiz-options button {
+            width: 100%;
+            font-size: 14px;
+        }
+        #quiz-result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .reset-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #d47c62;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        footer {
+            background-color: #123f46;
+            color: white;
+            padding: 40px 10%;
+            text-align: center;
+        }
+        footer h2 {
+            margin-bottom: 12px;
+        }
+        footer p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .disclaimer {
+            color: #c4d9d3;
+            line-height: 1.8;
+        }
+        .copyright {
+            color: #a9c6be;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .precautions-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            .navbar {
+                justify-content: center;
+            }
+            .navbar ul {
+                justify-content: center;
+                gap: 12px;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 7%;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero-image {
+                width: 220px;
+                height: 220px;
+            }
+            .section,
+            .wellness-section,
+            .nutrition-section,
+            .habits-section,
+            .precautions-section,
+            .firstaid-section {
+                padding: 45px 6%;
+            }
+            .section-heading h2 {
+                font-size: 25px;
+            }
+            .habits-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 500px) {
+            .precautions-container {
+                grid-template-columns: 1fr;
+            }
+            .navbar ul {
+                gap: 10px;
+            }
+            .navbar a {
+                font-size: 12px;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar">
+                <h2 class="logo">Medi<span>Guide.</span></h2>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#explore">Health</a></li>
+                    <li><a href="#nutrition">Nutrition</a></li>
+                    <li><a href="#habits">Habits</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#firstaid">First Aid</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                </ul>
+            </nav>
+        </header>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="tagline">YOUR HEALTH, OUR PRIORITY</p>
+                <h1>Small Steps Today,<br><span>Healthier Tomorrow.</span></h1>
+                <p>Welcome to MediGuide! Explore reliable health information, discover nutritious food choices and develop healthy habits for a better lifestyle.</p>
+                <a href="#explore" class="btn">Explore Health</a>
+            </div>
+            <div class="hero-image">
+                <div class="health-circle">
+                    <span>🩺</span>
+                    <h3>Stay Healthy</h3>
+                    <p>Live Better</p>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="explore">
+            <div class="section-heading">
+                <p>KNOW YOUR HEALTH</p>
+                <h2>Health Information</h2>
+                <span>Understand the importance of taking care of your body and mind.</span>
+            </div>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">❤️</div>
+                    <h3>Heart Health</h3>
+                    <p>Regular physical activity, balanced food choices and avoiding tobacco help support a healthy heart.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Mental Wellness</h3>
+                    <p>Manage stress through relaxation, positive activities, sufficient sleep and social connections.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Immunity</h3>
+                    <p>Good nutrition, sleep, hygiene and recommended vaccinations support immune health.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🦷</div>
+                    <h3>Oral Health</h3>
+                    <p>Brush twice daily, clean between teeth and visit a dental professional regularly.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👁️</div>
+                    <h3>Eye Care</h3>
+                    <p>Take regular screen breaks, maintain good lighting and get eye check-ups when needed.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🦴</div>
+                    <h3>Bone Health</h3>
+                    <p>Calcium-rich foods, vitamin D and suitable weight-bearing activity support strong bones.</p>
+                </div>
+            </div>
+        </section>
+        <section class="nutrition-section" id="nutrition">
+            <div class="section-heading">
+                <p>EAT WELL, LIVE WELL</p>
+                <h2>Nutrition Corner</h2>
+                <span>Include a variety of nutritious foods in your daily meals.</span>
+            </div>
+            <div class="card-container">
+                <div class="card food-card">
+                    <div class="card-icon">🥦</div>
+                    <h3>Green Vegetables</h3>
+                    <p>Spinach, broccoli and other vegetables provide vitamins, minerals and fibre.</p>
+                </div>
+                <div class="card food-card">
+                    <div class="card-icon">🍎</div>
+                    <h3>Fresh Fruits</h3>
+                    <p>Apples, oranges, bananas and seasonal fruits provide useful nutrients and fibre.</p>
+                </div>
+                <div class="card food-card">
+                    <div class="card-icon">🥛</div>
+                    <h3>Dairy Products</h3>
+                    <p>Milk, curd and other suitable dairy products provide calcium and protein.</p>
+                </div>
+                <div class="card food-card">
+                    <div class="card-icon">🥜</div>
+                    <h3>Nuts and Seeds</h3>
+                    <p>Almonds, walnuts and seeds provide healthy fats, fibre and other nutrients.</p>
+                </div>
+                <div class="card food-card">
+                    <div class="card-icon">🥚</div>
+                    <h3>Protein Foods</h3>
+                    <p>Eggs, beans, lentils and pulses provide protein for body growth and repair.</p>
+                </div>
+                <div class="card food-card">
+                    <div class="card-icon">🌾</div>
+                    <h3>Whole Grains</h3>
+                    <p>Oats, brown rice and whole wheat provide fibre and energy.</p>
+                </div>
+            </div>
+            <div class="nutrition-tip">
+                <strong>Nutrition Tip:</strong> Choose a variety of foods, drink safe water and maintain balanced meals according to your needs.
+            </div>
+        </section>
+        <section class="wellness-section" id="wellness">
+            <div class="section-heading">
+                <p>BUILD HEALTHY HABITS</p>
+                <h2>Daily Wellness Tracker</h2>
+                <span>Track some simple activities that support your well-being.</span>
+            </div>
+            <div class="tracker">
+                <div class="tracker-item">
+                    <span>💧</span>
+                    <h3>Water Intake</h3>
+                    <p id="water-count">0 glasses</p>
+                    <button onclick="addWater()">+ Add Glass</button>
+                </div>
+                <div class="tracker-item">
+                    <span>🚶</span>
+                    <h3>Exercise</h3>
+                    <p id="exercise-status">Not completed</p>
+                    <button onclick="completeExercise()">Mark Done</button>
+                </div>
+                <div class="tracker-item">
+                    <span>😴</span>
+                    <h3>Sleep</h3>
+                    <p id="sleep-status">Not recorded</p>
+                    <button onclick="recordSleep()">Record 8 Hours</button>
+                </div>
+                <div class="tracker-item">
+                    <span>🥗</span>
+                    <h3>Healthy Food</h3>
+                    <p id="food-status">Not completed</p>
+                    <button onclick="completeFood()">Mark Done</button>
+                </div>
+                <div class="tracker-item">
+                    <span>🧘</span>
+                    <h3>Meditation</h3>
+                    <p id="meditation-status">Not completed</p>
+                    <button onclick="completeMeditation()">Mark Done</button>
+                </div>
+                <div class="tracker-item">
+                    <span>📵</span>
+                    <h3>Screen Break</h3>
+                    <p id="screen-status">Not completed</p>
+                    <button onclick="completeScreen()">Mark Done</button>
+                </div>
+            </div>
+            <p class="tracker-note">Note: These are sample habit-tracking tools. Individual health needs and activity goals may vary.</p>
+        </section>
+        <section class="habits-section" id="habits">
+            <div class="section-heading">
+                <p>LIVE A HEALTHIER LIFE</p>
+                <h2>Healthy Daily Habits</h2>
+                <span>Small positive habits can support long-term well-being.</span>
+            </div>
+            <div class="habits-container">
+                <div class="habit">
+                    <span>🌅</span>
+                    <div>
+                        <h3>Maintain a Sleep Routine</h3>
+                        <p>Follow a regular sleep schedule and get sufficient rest.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>💧</span>
+                    <div>
+                        <h3>Stay Hydrated</h3>
+                        <p>Drink safe water regularly throughout the day.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>🏃</span>
+                    <div>
+                        <h3>Stay Physically Active</h3>
+                        <p>Include walking, cycling or other suitable physical activities.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>🥗</span>
+                    <div>
+                        <h3>Eat Balanced Meals</h3>
+                        <p>Include fruits, vegetables, grains and protein-rich foods.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>🧘</span>
+                    <div>
+                        <h3>Practice Relaxation</h3>
+                        <p>Try meditation, deep breathing or activities you enjoy.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>🪥</span>
+                    <div>
+                        <h3>Maintain Personal Hygiene</h3>
+                        <p>Wash your hands regularly and maintain oral and body hygiene.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>🌞</span>
+                    <div>
+                        <h3>Get Outdoor Activity</h3>
+                        <p>Spend time outdoors safely and enjoy suitable physical activities.</p>
+                    </div>
+                </div>
+                <div class="habit">
+                    <span>👨‍👩‍👧</span>
+                    <div>
+                        <h3>Maintain Social Connections</h3>
+                        <p>Spend quality time with family and friends.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="precautions-section" id="precautions">
+            <div class="section-heading">
+                <p>PREVENTION IS BETTER THAN CURE</p>
+                <h2>Important Health Precautions</h2>
+                <span>Follow simple precautions to protect your health.</span>
+            </div>
+            <div class="precautions-container">
+                <div class="precaution">
+                    <h3>🧼 Personal Hygiene</h3>
+                    <p>Wash your hands with soap, keep your surroundings clean and maintain proper hygiene.</p>
+                </div>
+                <div class="precaution">
+                    <h3>💉 Vaccination</h3>
+                    <p>Stay informed about recommended vaccinations and consult a healthcare professional.</p>
+                </div>
+                <div class="precaution">
+                    <h3>🥤 Safe Drinking Water</h3>
+                    <p>Drink clean and safe water. Avoid water from uncertain or contaminated sources.</p>
+                </div>
+                <div class="precaution">
+                    <h3>🚭 Avoid Tobacco</h3>
+                    <p>Avoid smoking, tobacco and second-hand smoke to protect your health.</p>
+                </div>
+                <div class="precaution">
+                    <h3>🍟 Limit Junk Food</h3>
+                    <p>Limit highly processed foods, excess salt, added sugar and unhealthy fats.</p>
+                </div>
+                <div class="precaution">
+                    <h3>🩺 Regular Check-ups</h3>
+                    <p>Attend appropriate health check-ups and seek medical advice when necessary.</p>
+                </div>
+                <div class="precaution">
+                    <h3>☀️ Sun Protection</h3>
+                    <p>Use suitable sun protection, protective clothing and shade during strong sunlight.</p>
+                </div>
+                <div class="precaution">
+                    <h3>💊 Safe Medication</h3>
+                    <p>Use medicines only as directed by a qualified healthcare professional. Avoid self-medication.</p>
+                </div>
+                <div class="precaution">
+                    <h3>🦟 Prevent Infections</h3>
+                    <p>Prevent mosquito breeding, use suitable protection and keep your surroundings clean.</p>
+                </div>
+            </div>
+        </section>
+        <section class="firstaid-section" id="firstaid">
+            <div class="section-heading">
+                <p>BE INFORMED, BE PREPARED</p>
+                <h2>Basic First Aid Guide</h2>
+                <span>Learn important first-aid steps for common situations.</span>
+            </div>
+            <div class="firstaid-container">
+                <div class="aid-box">
+                    <h3>🩹 Minor Cuts</h3>
+                    <p>Apply gentle pressure to stop bleeding, rinse the wound with clean running water and cover it with a sterile dressing.</p>
+                </div>
+                <div class="aid-box">
+                    <h3>🔥 Burns</h3>
+                    <p>Cool the burn under cool running water for 20 minutes. Do not apply ice, butter or toothpaste.</p>
+                </div>
+                <div class="aid-box">
+                    <h3>🦴 Sprains</h3>
+                    <p>Protect and rest the injured area. Apply a wrapped cold pack to help reduce swelling.</p>
+                </div>
+                <div class="aid-box">
+                    <h3>🌡️ Fever</h3>
+                    <p>Rest, drink fluids and monitor symptoms. Seek medical advice for severe or persistent fever.</p>
+                </div>
+                <div class="aid-box">
+                    <h3>😵 Fainting</h3>
+                    <p>Help the person lie down safely. Check their breathing and seek emergency help if they do not recover quickly.</p>
+                </div>
+                <div class="aid-box">
+                    <h3>🚨 Emergency</h3>
+                    <p>For unconsciousness, severe bleeding or breathing difficulty, contact emergency services immediately.</p>
+                </div>
+            </div>
+            <p class="emergency">For serious injuries or medical emergencies in India, call 112. First aid should not delay professional medical care.</p>
+        </section>
+        <section class="section" id="quiz">
+            <div class="section-heading">
+                <p>TEST YOUR KNOWLEDGE</p>
+                <h2>Health Awareness Quiz</h2>
+                <span>Answer these questions to check your health knowledge.</span>
+            </div>
+            <div class="quiz-box">
+                <h3 id="question">1. Which food group provides important vitamins and minerals?</h3>
+                <div class="quiz-options" id="options">
+                    <button onclick="checkAnswer(0)">Fresh Fruits and Vegetables</button>
+                    <button onclick="checkAnswer(1)">Soft Drinks</button>
+                    <button onclick="checkAnswer(2)">Processed Snacks</button>
+                    <button onclick="checkAnswer(3)">Candies</button>
+                </div>
+                <p id="quiz-result"></p>
+                <button class="reset-btn" onclick="nextQuestion()">Next Question</button>
+                <p id="quiz-score"></p>
+            </div>
+        </section>
+        <footer>
+            <h2>Medi<span>Guide.</span></h2>
+            <p>Your Health, Our Priority.</p>
+            <p>Promoting health awareness through knowledge and healthy habits.</p>
+            <p class="disclaimer">Disclaimer: MediGuide provides general educational information only. It is not a substitute for professional medical advice, diagnosis or treatment.</p>
+            <p class="copyright">© 2026 MediGuide | Healthcare Information Website</p>
+        </footer>
+        <script>
+        let waterCount = 0;
+        function addWater() {
+            waterCount++;
+            document.getElementById("water-count").innerText = waterCount + " glasses";
+        }
+        function completeExercise() {
+            document.getElementById("exercise-status").innerText = "Completed ✓";
+        }
+        function recordSleep() {
+            document.getElementById("sleep-status").innerText = "8 hours recorded ✓";
+        }
+        function completeFood() {
+            document.getElementById("food-status").innerText = "Completed ✓";
+        }
+        function completeMeditation() {
+            document.getElementById("meditation-status").innerText = "Completed ✓";
+        }
+        function completeScreen() {
+            document.getElementById("screen-status").innerText = "Completed ✓";
+        }
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let questions = [
+            {
+                question: "1. Which food group provides important vitamins and minerals?",
+                options: ["Fresh Fruits and Vegetables", "Soft Drinks", "Processed Snacks", "Candies"],
+                answer: 0
+            },
+            {
+                question: "2. How can we maintain good oral health?",
+                options: ["Avoid brushing", "Brush twice daily", "Eat more sweets", "Ignore dental care"],
+                answer: 1
+            },
+            {
+                question: "3. Which habit supports good mental wellness?",
+                options: ["Skipping sleep", "Avoiding relaxation", "Managing stress", "Staying inactive"],
+                answer: 2
+            },
+            {
+                question: "4. What should you do for a minor burn?",
+                options: ["Apply ice", "Apply toothpaste", "Use butter", "Cool with running water"],
+                answer: 3
+            },
+            {
+                question: "5. Which habit helps prevent infections?",
+                options: ["Regular handwashing", "Sharing personal items", "Drinking unsafe water", "Ignoring hygiene"],
+                answer: 0
+            }
+        ];
+        function checkAnswer(selected) {
+            if (answered) {
+                return;
+            }
+            answered = true;
+            let result = document.getElementById("quiz-result");
+            if (selected === questions[currentQuestion].answer) {
+                score++;
+                result.innerText = "Correct Answer! Well Done ✓";
+                result.style.color = "#16845e";
+            } else {
+                result.innerText = "Incorrect! Learn and try again.";
+                result.style.color = "#c44c45";
+            }
+            document.getElementById("quiz-score").innerText = "Score: " + score + " / " + questions.length;
+        }
+        function nextQuestion() {
+            if (!answered) {
+                document.getElementById("quiz-result").innerText = "Please select an answer first.";
+                return;
+            }
+            currentQuestion++;
+            if (currentQuestion >= questions.length) {
+                document.getElementById("question").innerText = "Quiz Completed!";
+                document.getElementById("options").innerHTML = "";
+                document.getElementById("quiz-result").innerText = "Your final score is " + score + " out of " + questions.length + ".";
+                document.querySelector(".reset-btn").innerText = "Restart Quiz";
+                document.querySelector(".reset-btn").onclick = restartQuiz;
+                return;
+            }
+            showQuestion();
+        }
+        function showQuestion() {
+            document.getElementById("question").innerText = questions[currentQuestion].question;
+            let options = document.getElementById("options");
+            options.innerHTML = "";
+            for (let i = 0; i < questions[currentQuestion].options.length; i++) {
+                let button = document.createElement("button");
+                button.innerText = questions[currentQuestion].options[i];
+                button.onclick = function() {
+                    checkAnswer(i);
+                };
+                options.appendChild(button);
+            }
+            document.getElementById("quiz-result").innerText = "";
+            document.getElementById("quiz-score").innerText = "Score: " + score + " / " + questions.length;
+            answered = false;
+        }
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.querySelector(".reset-btn").innerText = "Next Question";
+            document.querySelector(".reset-btn").onclick = nextQuestion;
+            showQuestion();
+        }
+        </script>
+    </body>
+</html>
